@@ -266,6 +266,7 @@ Pick the sections that match the file (a controller module gets Request Handlers
 - Sphinx roles: `:class:`, `:exc:`, `:data:`, `:func:` for module-level functions, `:meth:` only for methods; a role takes single backticks, a bare literal takes double backticks.
 - Docstring summaries are imperative ("Get the server name", "Strip away the path"), never third person ("Gets", "Strips").
 - A summary that only rephrases the function name is replaced by what the function actually verifies.
+- New docstrings are one line by default, public helpers included: no `:param:`, `:return:` or `:raise:` blocks when the summary and signature already tell, and no paragraph narrating the code. A non-obvious reason goes in a comment next to the line it explains.
 - An RH docstring is one sentence saying what the handler returns or does now ("Return metadata for the requested QR code."); it never lists parameters or option values inline and never describes the earlier design.
 - Docstring summaries of plugin hook stubs may describe when the hook fires ("Hook called after ..."); the imperative-summary rule applies to functions that do something.
 
