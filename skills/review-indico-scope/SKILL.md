@@ -141,7 +141,7 @@ Two kinds of rules live here: properties the change must have (checked against t
 ### Claims, proof and links
 
 - Every claim is in the diff, permissions included: drop the claim or add the code.
-- Proof of testing: how it was tested and on what data; screenshots for UI changes.
+- Proof of testing: how it was tested and on what data; any frontend change carries a Before/After screenshot table, one row per scenario with both shots side by side, taken with the same data, viewport and crop.
 - Performance claims come with measurements; be ready to share the raw data privately.
 - "Running in production since ..." when true.
 - Companion core and plugin PRs are cross-linked; the plugin description references the core PR as `indico/indico#N` or by URL so CI tests against that branch.
