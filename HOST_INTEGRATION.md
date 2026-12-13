@@ -110,8 +110,9 @@ Before editing Indico-related code, read:
 - `agents/indico/AGENTS.md`
 - `agents/indico/CONVENTIONS.md`
 
-Host repository instructions override shared guidance when they are more specific. Put product behavior, local commands, branch names, fixtures, deployments, and client-specific rules in this host repository.
+Host repository instructions override shared guidance when they are more specific.
 ```
+Put product behavior, local commands, branch names, fixtures, deployments, and client-specific rules in this host repository.
 
 Adjust the path if the submodule is mounted somewhere else.
 

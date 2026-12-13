@@ -118,8 +118,13 @@ link_one() {
   target_rel="$(relpath "$src_abs" "$HOST_ROOT/$dst_dir")"
 
   local dst_abs="$HOST_ROOT/$dst_rel"
-  if [ -L "$dst_abs" ] || [ -e "$dst_abs" ]; then
-    rm -f "$dst_abs"
+  if [ -L "$dst_abs" ]; then
+    echo "skip $dst_rel (symlink already exists, not overwritten)"
+    return 0
+  elif [ -e "$dst_abs" ]; then
+    echo "skip $dst_rel (regular file already exists, not overwritten)"
+    echo "  to use the shared file without a symlink, see \"Reference Without Symlinks\" in HOST_INTEGRATION.md"
+    return 0
   fi
   ln -s "$target_rel" "$dst_abs"
   echo "linked $dst_rel -> $target_rel"
@@ -134,8 +139,13 @@ symlink_sibling() {
   local target="$2"
 
   local dst_abs="$HOST_ROOT/$dst_rel"
-  if [ -L "$dst_abs" ] || [ -e "$dst_abs" ]; then
-    rm -f "$dst_abs"
+  if [ -L "$dst_abs" ]; then
+    echo "skip $dst_rel (symlink already exists, not overwritten)"
+    return 0
+  elif [ -e "$dst_abs" ]; then
+    echo "skip $dst_rel (regular file or directory already exists, not overwritten)"
+    echo "  to use the shared files without a symlink, see \"Reference Without Symlinks\" in HOST_INTEGRATION.md"
+    return 0
   fi
   ln -s "$target" "$dst_abs"
   echo "linked $dst_rel -> $target"
